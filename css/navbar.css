@@ -1,0 +1,39 @@
+/* Navbar */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: transparent;
+  transition: background var(--transition-normal), box-shadow var(--transition-normal);
+  padding: var(--space-md) var(--space-xl);
+}
+.navbar--scrolled {
+  background: rgba(255,255,255,0.98);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-sm) var(--space-xl);
+}
+/* Ensure dark texts on non-scrolled transparent nav if needed, but on homepage we might need white text. Since styles.css sets color: var(--color-text-main) and a: color: primary, we'll keep it explicit */
+.navbar-container { max-width: 1440px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+.navbar-brand { display: flex; align-items: center; gap: var(--space-sm); font-size: var(--font-size-xl); font-weight: 700; color: var(--color-primary) !important; text-decoration: none; }
+.navbar-brand svg { width: 32px; height: 32px; fill: var(--color-primary); }
+
+.navbar-links { display: flex; list-style: none; gap: var(--space-lg); margin: 0; padding: 0; }
+.navbar-links a { color: var(--color-text-main); font-weight: 500; font-size: var(--font-size-sm); transition: color var(--transition-fast); text-decoration: none; }
+.navbar-links a:hover, .navbar-links a.active { color: var(--color-primary); }
+
+.navbar-actions { display: flex; gap: var(--space-sm); align-items: center;}
+.navbar-hamburger { display: none; background: none; border: none; cursor: pointer; color: var(--color-text-main); padding: var(--space-xs); }
+
+@media (max-width: 1024px) {
+  .navbar-links, .navbar-actions { display: none; }
+  .navbar-hamburger { display: block; }
+  .navbar { padding: var(--space-md); }
+}
+
+/* Mobile Drawer */
+.drawer-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 998; opacity: 0; visibility: hidden; transition: opacity var(--transition-normal); }
+.drawer-overlay.drawer--open { opacity: 1; visibility: visible; }
+.mobile-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: 280px; background: #fff; z-index: 999; transform: translateX(100%); transition: transform var(--transition-normal); padding: var(--space-xl) var(--space-lg); display: flex; flex-direction: column; overflow-y: auto;}
+.mobile-drawer.drawer--open { transform: translateX(0); box-shadow: -2px 0 10px rgba(0,0,0,0.1); }
+.drawer-close { position: absolute; top: var(--space-md); right: var(--space-md); background: none; border: none; font-size: 24px; cursor: pointer; color: var(--color-text-main); }
+.mobile-drawer .navbar-links { display: flex; flex-direction: column; gap: var(--space-md); margin-bottom: var(--space-xl); margin-top: var(--space-xl); }
+.mobile-drawer .navbar-links a { font-size: var(--font-size-lg); }
+.mobile-drawer .navbar-actions { display: flex; flex-direction: column; }

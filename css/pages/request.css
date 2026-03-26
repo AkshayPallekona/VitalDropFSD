@@ -1,0 +1,85 @@
+.request-container {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: var(--space-2xl);
+  align-items: flex-start;
+}
+@media (max-width: 1024px) {
+  .request-container { grid-template-columns: 1fr; }
+}
+
+.request-form-col { max-width: 600px; width: 100%; margin: 0 auto; }
+.form-header { margin-bottom: var(--space-xl); }
+.form-header h1 { font-size: var(--font-size-2xl); margin-bottom: var(--space-xs); line-height: 1.2; }
+.form-header p { color: var(--color-text-muted); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
+@media (max-width: 480px) { .form-row { grid-template-columns: 1fr; } }
+
+/* Stepper */
+.stepper { display: flex; align-items: stretch; height: 100%; }
+.stepper-btn {
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  width: 44px; display: flex; align-items: center; justify-content: center;
+  font-size: var(--font-size-lg); font-weight: 700; cursor: pointer;
+  color: var(--color-text-main); transition: background var(--transition-fast);
+}
+.stepper-btn:hover { background: #e5e7eb; }
+.stepper-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+#units-dec { border-radius: var(--radius-md) 0 0 var(--radius-md); border-right: none;}
+#units-inc { border-radius: 0 var(--radius-md) var(--radius-md) 0; border-left: none;}
+.stepper-input { border-radius: 0; text-align: center; font-variant-numeric: tabular-nums; flex: 1; }
+
+/* Urgency Radio Cards */
+.urgency-group { border: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--space-sm); }
+.urgency-card { cursor: pointer; margin-bottom: 0; display: block;}
+.urgency-card-content {
+  border: 1px solid var(--color-border); border-radius: var(--radius-md);
+  padding: var(--space-sm); text-align: center; height: 100%;
+  display: flex; flex-direction: column; justify-content: center;
+  transition: all var(--transition-fast); background: #fff;
+}
+.urgency-card-title { font-weight: 600; display: block; margin-bottom: 2px; }
+.urgency-card-desc { font-size: var(--font-size-xs); color: var(--color-text-muted); }
+
+/* Selected states */
+.urgency-card input:checked ~ .urgency-card-content { border-width: 2px; }
+.urgency-card[data-urgency="normal"] input:checked ~ .urgency-card-content { border-color: var(--color-success); background: var(--color-success-light); }
+.urgency-card[data-urgency="normal"] input:checked ~ .urgency-card-content .urgency-card-title { color: var(--color-success); }
+.urgency-card[data-urgency="urgent"] input:checked ~ .urgency-card-content { border-color: var(--color-warning); background: var(--color-warning-light); }
+.urgency-card[data-urgency="urgent"] input:checked ~ .urgency-card-content .urgency-card-title { color: var(--color-warning); }
+.urgency-card[data-urgency="critical"] input:checked ~ .urgency-card-content {
+  border-color: var(--color-danger); background: var(--color-danger-light);
+  animation: pulse-border 1.5s ease-in-out infinite; box-shadow: 0 0 0 0 rgba(127,29,29,0.4);
+}
+.urgency-card[data-urgency="critical"] input:checked ~ .urgency-card-content .urgency-card-title { color: var(--color-danger); }
+.urgency-group.is-error ~ .field-error { display: block; }
+
+/* Live Feed */
+.requests-feed { position: sticky; top: 100px; display: flex; flex-direction: column; max-height: calc(100vh - 120px); overflow: hidden; padding: var(--space-md); }
+.requests-feed h3 { display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md); padding-bottom: var(--space-sm); border-bottom: 1px solid var(--color-border);}
+.live-dot { width: 10px; height: 10px; background: var(--color-primary); border-radius: 50%; animation: pulse-dot 2s infinite; display: inline-block; }
+@keyframes pulse-dot { 0% { box-shadow: 0 0 0 0 rgba(178,34,34,0.7); } 70% { box-shadow: 0 0 0 8px rgba(178,34,34,0); } 100% { box-shadow: 0 0 0 0 rgba(178,34,34,0); } }
+
+#feed-list { overflow-y: auto; display: flex; flex-direction: column; gap: var(--space-sm); padding-right: 4px; flex: 1; }
+#feed-list::-webkit-scrollbar { width: 6px; }
+#feed-list::-webkit-scrollbar-track { background: transparent; }
+#feed-list::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+
+.feed-item {
+  display: flex; align-items: flex-start; gap: var(--space-sm);
+  padding: var(--space-md); border: 1px solid var(--color-border); border-radius: var(--radius-md);
+  background: var(--color-surface); opacity: 0; animation: fadeIn 0.4s ease forwards;
+}
+.feed-item .blood-group-badge { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-sm); font-size: var(--font-size-base); flex-shrink: 0; margin-bottom: 0;}
+.feed-details { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px;}
+.feed-details strong { display: block; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; font-size: var(--font-size-base); line-height: 1.2;}
+.feed-details > span { font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.feed-meta { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: var(--space-sm); flex-shrink: 0;}
+.feed-meta .badge { font-size: 11px; padding: 2px 6px;}
+.feed-time { font-size: 11px; color: var(--color-text-light); }
+
+/* Matched Donors Area */
+.matched-section { margin-top: var(--space-2xl); animation: fadeIn 0.4s ease forwards; }
+.matched-section h3 { margin-bottom: 4px; }
+.matching-info { color: var(--color-text-muted); font-size: var(--font-size-sm); margin-bottom: var(--space-lg); }
+.matched-list { display: grid; gap: var(--space-md); grid-template-columns: 1fr;}

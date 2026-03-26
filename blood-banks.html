@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Partner Blood Banks — VitalDrop</title>
+  <meta name="description" content="Find trusted VitalDrop partner blood banks and view their live inventory.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Global CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <!-- Page-specific CSS -->
+  <link rel="stylesheet" href="css/pages/blood-banks.css">
+  
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+<body>
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="assertive" aria-atomic="false" role="region" aria-label="Notifications"></div>
+  
+  <!-- Navbar -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="navbar-container">
+      <a href="index.html" class="navbar-brand" aria-label="VitalDrop Home">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M50 10 C50 10, 20 45, 20 65 A30 30 0 0 0 80 65 C80 45, 50 10, 50 10" fill="currentColor"/>
+          <circle cx="35" cy="55" r="6" fill="#fff" opacity="0.6"/>
+        </svg>
+        VitalDrop
+      </a>
+      <ul class="navbar-links" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="donors.html">Find Donors</a></li>
+        <li><a href="blood-banks.html" class="active">Blood Banks</a></li>
+        <li><a href="camps.html">Camps</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
+      </ul>
+      <div class="navbar-actions">
+        <a href="register.html" class="btn btn-primary">Register as Donor</a>
+        <a href="request.html" class="btn btn-secondary btn-danger-outline">Request Blood</a>
+      </div>
+      <button class="navbar-hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <i data-lucide="menu" aria-hidden="true"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div class="drawer-overlay" id="drawer-overlay" aria-hidden="true"></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <button class="drawer-close" aria-label="Close menu">
+      <i data-lucide="x" aria-hidden="true"></i>
+    </button>
+    <ul class="navbar-links" role="list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="donors.html">Find Donors</a></li>
+      <li><a href="blood-banks.html" class="active">Blood Banks</a></li>
+      <li><a href="camps.html">Camps</a></li>
+      <li><a href="feedback.html">Feedback</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <a href="register.html" class="btn btn-primary btn-full">Register as Donor</a>
+      <a href="request.html" class="btn btn-secondary btn-full">Request Blood</a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main id="main-content" tabindex="-1">
+    <div class="page-header">
+      <div class="header-container">
+        <h1>Partner Blood Banks</h1>
+        <p>Locate trusted blood banks and check their current inventory status.</p>
+      </div>
+    </div>
+
+    <div class="search-section section-container">
+      <form id="bank-search-form" class="search-bar card">
+        <div class="search-input-group">
+          <i data-lucide="search" aria-hidden="true" class="search-icon"></i>
+          <input type="text" id="search-query" class="form-control" placeholder="Search by bank name or city..." aria-label="Search blood banks">
+        </div>
+        <button type="submit" class="btn btn-primary search-btn">Search Banks</button>
+      </form>
+    </div>
+
+    <div class="banks-list-section section-container pt-0">
+      <h2 class="results-count" id="results-count">Loading blood banks...</h2>
+      
+      <div id="banks-container" class="banks-grid" aria-live="polite">
+        <!-- JS renders cards here -->
+      </div>
+      
+      <div id="pagination-container"></div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M50 10 C50 10, 20 45, 20 65 A30 30 0 0 0 80 65 C80 45, 50 10, 50 10" fill="currentColor"/>
+          </svg>
+          VitalDrop
+        </a>
+        <p>Saving lives, one drop at a time.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="VitalDrop on Facebook"><i data-lucide="facebook" aria-hidden="true"></i></a>
+          <a href="#" aria-label="VitalDrop on Twitter"><i data-lucide="twitter" aria-hidden="true"></i></a>
+          <a href="#" aria-label="VitalDrop on Instagram"><i data-lucide="instagram" aria-hidden="true"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="donors.html">Find Donors</a></li>
+          <li><a href="request.html">Request Blood</a></li>
+          <li><a href="blood-banks.html">Blood Banks</a></li>
+          <li><a href="camps.html">Camps</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="feedback.html">Contact Us</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <p><i data-lucide="map-pin" aria-hidden="true"></i> 123 Health Avenue, Bengaluru, India</p>
+        <p><i data-lucide="mail" aria-hidden="true"></i> support@vitaldrop.in</p>
+        <p><i data-lucide="phone" aria-hidden="true"></i> 1800-123-4567</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 VitalDrop. Saving lives, one drop at a time.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/components/toast.js"></script>
+  <script type="module" src="js/components/modal.js"></script>
+  <script type="module" src="js/components/skeleton.js"></script>
+  <script type="module" src="js/components/pagination.js"></script>
+  <script type="module" src="js/components/navbar.js"></script>
+  <script type="module" src="js/pages/blood-banks.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) window.lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

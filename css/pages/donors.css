@@ -1,0 +1,63 @@
+/* Page Header */
+.page-header { background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%); color: #fff; padding: var(--space-3xl) var(--space-xl); text-align: center; }
+.header-container { max-width: 1440px; margin: 0 auto; }
+.header-container h1 { font-size: var(--font-size-3xl); margin-bottom: var(--space-sm); }
+.header-container p { font-size: var(--font-size-lg); opacity: 0.9; max-width: 600px; margin: 0 auto; }
+
+/* Search Bar */
+.search-section { padding-top: var(--space-xl); padding-bottom: var(--space-xl); margin-top: -60px; position: relative; z-index: 10;}
+.search-bar { display: flex; align-items: stretch; gap: var(--space-sm); padding: var(--space-md); flex-wrap: wrap;}
+.search-input-group, .search-select-group { position: relative; flex: 1; min-width: 200px; }
+.search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: var(--color-text-muted); z-index: 1;}
+.search-icon.blood-icon { color: var(--color-primary); }
+.search-bar .form-control { padding-left: 48px; border: 1px solid var(--color-border); height: 50px; border-radius: var(--radius-md); }
+.search-bar .form-control:focus { border-color: var(--color-primary); }
+.search-btn { height: 50px; min-width: 150px; }
+@media (max-width: 768px) { .search-bar { flex-direction: column; } .search-btn { width: 100%; } }
+
+.active-filters { display: flex; gap: var(--space-sm); margin-top: var(--space-md); flex-wrap: wrap;}
+.filter-tag { display: inline-flex; align-items: center; gap: 4px; background: var(--color-surface); border: 1px solid var(--color-border); padding: 4px 12px; border-radius: 100px; font-size: var(--font-size-sm); color: var(--color-text-main);}
+.filter-remove { background: transparent; border: none; cursor: pointer; color: var(--color-text-muted); padding: 0; display: flex; align-items: center; transition: color var(--transition-fast); }
+.filter-remove:hover { color: var(--color-danger); }
+.filter-remove i { width: 14px; height: 14px; }
+
+/* Header & Toggles */
+.pt-0 { padding-top: 0; }
+.list-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-lg); flex-wrap: wrap; gap: var(--space-md);}
+.results-count { font-size: var(--font-size-lg); font-weight: 600; }
+.view-toggles { display: flex; gap: 4px; background: var(--color-surface); padding: 4px; border-radius: var(--radius-md); border: 1px solid var(--color-border); box-shadow: var(--shadow-sm); }
+.view-btn { background: none; border: none; padding: 8px; border-radius: var(--radius-sm); cursor: pointer; color: var(--color-text-muted); transition: all var(--transition-fast); display: flex; align-items: center; justify-content: center;}
+.view-btn:hover { color: var(--color-primary); }
+.view-btn.active { background: var(--color-primary-light); color: var(--color-primary); }
+.view-btn i { width: 20px; height: 20px; }
+
+/* Donor Grid */
+.donor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--space-lg); }
+.donor-grid.view-list { grid-template-columns: 1fr; }
+.donor-grid.view-list .donor-card { display: flex; align-items: center; flex-direction: row; gap: var(--space-lg); padding: var(--space-lg); }
+.donor-grid.view-list .donor-card-header { width: 30%; border-bottom: none; border-right: 1px solid var(--color-border); padding-bottom: 0; margin-bottom: 0; padding-right: var(--space-md); flex-shrink: 0;}
+.donor-grid.view-list .donor-card-body { padding: 0; margin-bottom: 0; display: flex; flex-direction: column; justify-content: center; flex: 1; align-items: flex-start;}
+.donor-grid.view-list .contact-donor-btn { width: auto; margin: 0; flex-shrink: 0;}
+
+@media (max-width: 768px) {
+  .donor-grid.view-list .donor-card { flex-direction: column; align-items: stretch; text-align: center; }
+  .donor-grid.view-list .donor-card-header { width: 100%; border-right: none; border-bottom: 1px solid var(--color-border); padding-right: 0; padding-bottom: var(--space-md); margin-bottom: var(--space-md); justify-content: center; align-items: center; flex-direction: column;}
+  .donor-grid.view-list .donor-card-body { align-items: center; margin-bottom: var(--space-md); }
+}
+
+/* Donor Card (Grid layout default) */
+.donor-card { display: flex; flex-direction: column; transition: transform 200ms ease, box-shadow 200ms ease; animation: fadeIn 0.4s ease-out backwards; }
+.donor-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-xl); }
+.donor-card-header { display: flex; align-items: center; gap: var(--space-md); padding-bottom: var(--space-md); border-bottom: 1px solid var(--color-border); margin-bottom: var(--space-md); }
+.donor-avatar { width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: var(--font-size-xl); font-weight: 700; flex-shrink: 0; }
+.donor-name { font-size: var(--font-size-lg); font-weight: 600; margin-bottom: 4px; line-height: 1.2;}
+.blood-group-badge { font-size: var(--font-size-sm); padding: 4px 10px; }
+.donor-card-body { flex: 1; font-size: var(--font-size-sm); margin-bottom: var(--space-xl); color: var(--color-text-main); }
+.donor-card-body p { display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-xs); }
+.donor-card-body i { width: 16px; height: 16px; color: var(--color-text-muted); flex-shrink: 0;}
+.availability { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+.availability--available { color: var(--color-success); }
+.availability--available i { color: var(--color-success); fill: currentColor; }
+.availability--unavailable { color: var(--color-text-muted); }
+.availability--unavailable i { color: var(--color-text-muted); fill: currentColor; }
+.contact-donor-btn { margin-top: auto; }

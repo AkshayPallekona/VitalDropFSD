@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — VitalDrop</title>
+  <meta name="description" content="Administration panel for VitalDrop management.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Global CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <!-- Page-specific CSS -->
+  <link rel="stylesheet" href="css/pages/admin.css">
+  
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+</head>
+<body>
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="assertive" aria-atomic="false" role="region" aria-label="Notifications"></div>
+  
+  <!-- Navbar -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="navbar-container">
+      <a href="index.html" class="navbar-brand" aria-label="VitalDrop Home">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M50 10 C50 10, 20 45, 20 65 A30 30 0 0 0 80 65 C80 45, 50 10, 50 10" fill="currentColor"/>
+          <circle cx="35" cy="55" r="6" fill="#fff" opacity="0.6"/>
+        </svg>
+        VitalDrop
+      </a>
+      <ul class="navbar-links" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="donors.html">Find Donors</a></li>
+        <li><a href="blood-banks.html">Blood Banks</a></li>
+        <li><a href="camps.html">Camps</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
+      </ul>
+      <div class="navbar-actions">
+        <a href="register.html" class="btn btn-primary">Register as Donor</a>
+        <a href="request.html" class="btn btn-secondary btn-danger-outline">Request Blood</a>
+      </div>
+      <button class="navbar-hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <i data-lucide="menu" aria-hidden="true"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div class="drawer-overlay" id="drawer-overlay" aria-hidden="true"></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <button class="drawer-close" aria-label="Close menu">
+      <i data-lucide="x" aria-hidden="true"></i>
+    </button>
+    <ul class="navbar-links" role="list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="donors.html">Find Donors</a></li>
+      <li><a href="blood-banks.html">Blood Banks</a></li>
+      <li><a href="camps.html">Camps</a></li>
+      <li><a href="feedback.html">Feedback</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <a href="register.html" class="btn btn-primary btn-full">Register as Donor</a>
+      <a href="request.html" class="btn btn-secondary btn-full">Request Blood</a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main id="main-content" tabindex="-1">
+    <div class="admin-layout section-container">
+      <aside class="admin-sidebar card">
+        <h2 class="admin-title"><i data-lucide="shield"></i> Admin Panel</h2>
+        <nav class="admin-nav">
+          <button class="admin-nav-item active" data-target="dashboard"><i data-lucide="layout-dashboard"></i> Dashboard</button>
+          <button class="admin-nav-item" data-target="donors"><i data-lucide="users"></i> Manage Donors</button>
+          <button class="admin-nav-item" data-target="requests"><i data-lucide="activity"></i> Manage Requests</button>
+          <button class="admin-nav-item" data-target="feedback"><i data-lucide="message-square"></i> Feedback</button>
+        </nav>
+      </aside>
+
+      <div class="admin-content">
+        <!-- Dashboard View -->
+        <section id="view-dashboard" class="admin-view active">
+          <div class="view-header">
+            <h2 class="view-title">System Overview</h2>
+          </div>
+          <div class="admin-stats-grid mb-lg">
+            <!-- Populated by JS -->
+          </div>
+          <div class="admin-charts card">
+             <h3>Registration Trends</h3>
+             <div class="chart-container" style="height: 300px; position: relative;">
+               <canvas id="registrationsChart"></canvas>
+             </div>
+          </div>
+        </section>
+
+        <!-- Donors View -->
+        <section id="view-donors" class="admin-view">
+          <div class="view-header">
+            <h2 class="view-title">Donors Directory</h2>
+            <button class="btn btn-primary btn-sm"><i data-lucide="download"></i> Export CSV</button>
+          </div>
+          <div class="table-responsive card" style="padding: 0;">
+            <table class="admin-table" id="donors-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Group</th>
+                  <th>Location</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Requests View -->
+        <section id="view-requests" class="admin-view">
+          <div class="view-header">
+            <h2 class="view-title">Active Requests</h2>
+          </div>
+          <div class="table-responsive card" style="padding: 0;">
+            <table class="admin-table" id="requests-table">
+              <thead>
+                <tr>
+                  <th>Patient</th>
+                  <th>Group</th>
+                  <th>Units</th>
+                  <th>Urgency</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Feedback View -->
+        <section id="view-feedback" class="admin-view">
+          <div class="view-header">
+            <h2 class="view-title">User Feedback</h2>
+          </div>
+          <div class="table-responsive card" style="padding: 0;">
+            <table class="admin-table" id="feedback-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Role</th>
+                  <th>Rating</th>
+                  <th>Message</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="js/components/toast.js"></script>
+  <script type="module" src="js/components/modal.js"></script>
+  <script type="module" src="js/components/navbar.js"></script>
+  <script type="module" src="js/pages/admin.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) window.lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
